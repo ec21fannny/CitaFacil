@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CitaFácil · Gestión de citas</title>
+  <meta name="description" content="CitaFácil: sistema web sencillo para administrar citas en barberías, estéticas y consultorios.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="CitaFácil, ir al inicio">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">CitaFácil</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#agendar">Agendar cita</a></li>
+          <li><a href="#citas">Consultar citas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Página principal -->
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Tu agenda, ordenada y sin complicaciones.</h1>
+          <p class="lead">
+            CitaFácil ayuda a barberías, estéticas y consultorios a recibir solicitudes de cita,
+            evitar choques de horario y tener todo a la vista.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#agendar">Agendar una cita</a>
+            <a class="btn btn-ghost-light" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Horario de atención">
+          <p class="hero-card-title">Horario de atención</p>
+          <p class="hero-card-hours">9:00 a 18:00 h</p>
+          <p class="hero-card-note">Horarios cada 30 minutos. Cada cita reserva el tiempo completo del servicio.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Catálogo de servicios -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <p class="section-intro">Elige un servicio para ir directo al formulario de cita.</p>
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Formulario de citas -->
+    <section id="agendar" class="section section-alt">
+      <div class="container">
+        <h2>Agendar cita</h2>
+        <p class="section-intro">Completa los datos. Antes de guardar verás un resumen para confirmar.</p>
+
+        <form id="appointment-form" class="card form-card" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="client-name">Nombre del cliente</label>
+              <input id="client-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Ej. María López" aria-describedby="error-name">
+              <p class="field-error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="client-phone">Teléfono (10 dígitos)</label>
+              <input id="client-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="Ej. 6641234567" aria-describedby="error-phone">
+              <p class="field-error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="service-select">Servicio</label>
+              <select id="service-select" name="serviceId" aria-describedby="error-serviceId">
+                <option value="">Selecciona un servicio</option>
+              </select>
+              <p class="field-error" id="error-serviceId" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="appointment-date">Fecha</label>
+              <input id="appointment-date" name="date" type="date" aria-describedby="error-date">
+              <p class="field-error" id="error-date" role="alert"></p>
+            </div>
+          </div>
+
+          <fieldset class="field slots-field" aria-describedby="error-time">
+            <legend>Horario disponible</legend>
+            <div id="slots-container" class="slots" aria-live="polite"></div>
+            <p class="field-error" id="error-time" role="alert"></p>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Revisar y confirmar</button>
+            <button type="reset" class="btn btn-ghost">Limpiar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Administración de citas -->
+    <section id="citas" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Citas registradas</h2>
+            <p class="section-intro" id="appointments-count"></p>
+          </div>
+        </div>
+        <div id="appointments-list" class="appointments-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CitaFácil 2.0 · Proyecto universitario. Las citas se guardan solo en este navegador y dispositivo.</p>
+    </div>
+  </footer>
+
+  <!-- Avisos -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Diálogo reutilizable: resumen de cita y confirmación de cancelación -->
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="dialog-title">
+    <h3 id="dialog-title"></h3>
+    <p id="dialog-message" class="dialog-message"></p>
+    <dl id="dialog-details" class="dialog-details"></dl>
+    <div class="dialog-actions">
+      <button type="button" id="dialog-cancel" class="btn btn-ghost"></button>
+      <button type="button" id="dialog-confirm" class="btn btn-primary"></button>
+    </div>
+  </dialog>
+
+  <!-- Orden importante: cada archivo usa a los anteriores -->
+  <script src="js/validation.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/appointments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
